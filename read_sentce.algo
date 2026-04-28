@@ -1,0 +1,39 @@
+int main() {
+    char ch;
+    int length = 0;   // Counter for total characters
+    int words = 0;    // Counter for words
+    int vowels = 0;   // Counter for vowels
+    int inWord = 0;   // Flag to detect word boundaries
+
+    printf("Enter a sentence ending with a period ('.'):\n");
+
+    while (1) {
+        ch = getchar(); // Read one character at a time
+
+        if (ch == '.') {
+            break; // Stop reading when period is found
+        }
+
+        length++; // Count every character except the final '.'
+
+        // Count vowels (case-insensitive)
+        char lower = tolower((unsigned char)ch);
+        if (lower == 'a' || lower == 'e' || lower == 'i' || lower == 'o' || lower == 'u') {
+            vowels++;
+        }
+
+        // Count words (words separated by a single space)
+        if (!isspace((unsigned char)ch) && inWord == 0) {
+            inWord = 1;
+            words++;
+        } else if (isspace((unsigned char)ch)) {
+            inWord = 0;
+        }
+    }
+
+    printf("\nSentence length (characters): %d\n", length);
+    printf("Number of words: %d\n", words);
+    printf("Number of vowels: %d\n", vowels);
+
+    return 0;
+}
